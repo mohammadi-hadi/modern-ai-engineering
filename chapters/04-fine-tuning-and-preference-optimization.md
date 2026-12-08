@@ -46,7 +46,7 @@ SFT teaches "output things like these." Preference methods teach "prefer this ov
 - **DPO** ([Rafailov et al., 2023](https://arxiv.org/abs/2305.18290)) trains directly on (prompt, chosen, rejected) pairs — no reward model, no rollout infrastructure. It is the pragmatic default for preference data, stable and cheap. Watch its known failure mode: pushing down the rejected response can drag down fluency wholesale if pairs are low-contrast; filter pairs where the margin is meaningful.
 - **GRPO** ([Shao et al., 2024](https://arxiv.org/abs/2402.03300)) is an online policy-gradient method that normalizes rewards within a *group* of sampled responses per prompt, dispensing with a value model. It shines when you have a **programmatic reward** (verifiable answers, unit tests, format validators, a ranking metric) rather than pairwise human labels — the reasoning-model recipe.
 
-Rule of thumb from my own experiments (my [BehAv-PO](https://github.com/mohammadi-hadi/BehAv-PO) work applies SFT/DPO/GRPO to sexism-detection agents): SFT establishes the format floor, preference optimization buys the last points of judgment quality — and the reward/pair definition matters more than the algorithm choice.
+Rule of thumb from my own experiments (my [MAP-PO](https://github.com/mohammadi-hadi/MAP-PO) work applies SFT, DPO and GRPO to multi-agent sexism detection on EXIST 2024): SFT establishes the format floor, preference optimization buys the last points of judgment quality, and the reward or pair definition matters more than the algorithm choice.
 
 ## Distillation, briefly
 

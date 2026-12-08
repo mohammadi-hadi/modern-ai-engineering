@@ -22,7 +22,7 @@ A judge is a measurement instrument. Treat it like one:
 - **Known biases** ([Zheng et al., 2023](https://arxiv.org/abs/2306.05685)): position bias in pairwise comparison (swap order and average, or reject inconsistent pairs), verbosity bias (longer ≠ better — penalize explicitly), self-preference (a model grading its own family scores it higher — use a different family, or an ensemble of judge models).
 - **Pointwise vs. pairwise.** Pairwise is more sensitive for close comparisons (prompt A vs. prompt B); pointwise gives absolute tracking over time. Mature setups keep both: pairwise for decisions, pointwise for dashboards.
 - **Measure judge–human agreement** on a labeled slice (Cohen's κ, or rank correlation for scores) *before* trusting it, and re-measure when the judged distribution shifts. An unvalidated judge is an unvalidated metric with confident formatting.
-- **Chain-of-thought before verdict** improves judge reliability and, equally important, produces *auditable* explanations — in my [EvalMORAAL](https://github.com/mohammadi-hadi/EvalMORAAL) work (\*SEM 2026) we benchmark 20 LLMs across 64 countries' moral norms with exactly this pattern: reasoning first, score second, disagreement between judges surfaced rather than averaged away.
+- **Chain-of-thought before verdict** improves judge reliability and produces *auditable* explanations. In my [EvalMORAAL](https://github.com/mohammadi-hadi/EvalMORAAL) work (\*SEM 2026) we evaluate 20 LLMs against World Values Survey and Pew Global Attitudes Survey data from 64 countries with this pattern: reasoning first, score second, and disagreement between judges surfaced rather than averaged away.
 
 ## Agreement is the metric behind the metric
 

@@ -1,6 +1,6 @@
 # 2 · Retrieval-augmented generation
 
-RAG is a search problem wearing an LLM costume. Teams that treat it as prompt engineering plateau at demos; teams that treat it as information retrieval ship. The generation step is rarely the bottleneck — retrieval quality is.
+RAG is a search problem wearing an LLM costume. Teams that treat it as prompt engineering plateau at demos; teams that treat it as information retrieval ship. The generation step is rarely the bottleneck; retrieval quality is.
 
 ## The pipeline, and where it actually breaks
 
@@ -19,8 +19,8 @@ In failure-analysis sessions, the distribution of blame is roughly: chunking and
 
 ## Embeddings and indexes
 
-- Pick an embedding model off the [MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) *for your language and domain*, then verify on your own retrieval eval — leaderboard rank does not survive contact with domain jargon.
-- Index choice is a scale decision: brute-force cosine is exact and fine to ~1M vectors ([FAISS](https://github.com/facebookresearch/faiss) flat); beyond that, HNSW gives sub-linear search with high recall. Managed options ([Qdrant](https://qdrant.tech/), [Chroma](https://www.trychroma.com/), pgvector) trade control for operations you don't have to own — pgvector is underrated when your data already lives in Postgres.
+- Pick an embedding model off the [MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) *for your language and domain*, then verify on your own retrieval eval: leaderboard rank does not survive contact with domain jargon.
+- Index choice is a scale decision: brute-force cosine is exact and fine to ~1M vectors ([FAISS](https://github.com/facebookresearch/faiss) flat); beyond that, HNSW gives sub-linear search with high recall. Managed options ([Qdrant](https://qdrant.tech/), [Chroma](https://www.trychroma.com/), pgvector) trade control for operations you don't have to own; pgvector is underrated when your data already lives in Postgres.
 - Store the *text and metadata with the vector*. Re-fetching from a second system doubles your failure modes.
 
 ## Hybrid search and reranking
@@ -36,23 +36,23 @@ The user's query is usually not the best retrieval query.
 
 - Rewrite conversational queries into standalone ones (resolve "what about the second one?").
 - For complex questions, decompose into sub-queries and retrieve per sub-query.
-- HyDE (embedding a hypothetical answer instead of the question) helps when questions and documents live in different registers — worth an experiment, not a default.
+- HyDE (embedding a hypothetical answer instead of the question) helps when questions and documents live in different registers: worth an experiment, not a default.
 
 ## Context assembly
 
-- Order retrieved chunks by document and position, not by score — models read documents better than shuffled fragments.
+- Order retrieved chunks by document and position, not by score: models read documents better than shuffled fragments.
 - Deduplicate near-identical chunks; five copies of the same paragraph crowd out the answer.
 - Demand citations: instruct the model to answer *only* from provided context and cite chunk IDs. Refusals ("not in the provided documents") are a feature; measure them separately from wrong answers.
 
 ## Evaluating RAG (before users do)
 
-Build a small gold set of (question, expected source, expected answer) triples — 50 is enough to start. Track:
+Build a small gold set of (question, expected source, expected answer) triples; 50 is enough to start. Track:
 
 - **Retrieval**: recall@k of the expected source; MRR if order matters to your context window.
-- **Generation**: faithfulness (is every claim supported by retrieved context?) and answer relevance — LLM-as-judge works here, with the caveats of chapter 5.
+- **Generation**: faithfulness (is every claim supported by retrieved context?) and answer relevance. LLM-as-judge works here, with the caveats of chapter 5.
 - **End-to-end**: exact/semantic match against expected answers, plus refusal rate on unanswerable questions you deliberately include.
 
-The original RAG formulation is [Lewis et al., 2020](https://arxiv.org/abs/2005.11401); modern practice diverges from the paper but the framing — parametric memory plus non-parametric memory — still clarifies design debates.
+The original RAG formulation is [Lewis et al., 2020](https://arxiv.org/abs/2005.11401); modern practice diverges from the paper but the framing (parametric memory plus non-parametric memory) still clarifies design debates.
 
 ## When RAG is the wrong tool
 

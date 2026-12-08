@@ -78,7 +78,7 @@ Stream when a human is waiting; don't when a parser is. Streaming complicates er
 
 ## Determinism and reproducibility
 
-You will not get bit-identical outputs; you can get *auditable* ones. Log the full request (model, parameters, prompt hash, tool schemas) with every response. When behavior changes, the first question is "did we change the prompt or did the provider change the model?" — pin model versions where the API allows it, and re-run a fixed eval set on every model or prompt bump (chapter 5).
+You will not get bit-identical outputs; you can get *auditable* ones. Log the full request (model, parameters, prompt hash, tool schemas) with every response. When behavior changes, the first question is "did we change the prompt or did the provider change the model?" Pin model versions where the API allows it, and re-run a fixed eval set on every model or prompt bump (chapter 5).
 
 ## Failure modes checklist
 
